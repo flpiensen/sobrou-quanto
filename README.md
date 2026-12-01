@@ -30,6 +30,8 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
   * **Justificativa:** Framework CSS mais adotado do mercado, com documentação extensa, grande comunidade e projeto ativo no GitHub (licença MIT). Seu sistema de grid em Flexbox resolve com facilidade a responsividade mobile/desktop do protótipo, e os componentes prontos (Navbar, Cards, Modais, Forms) cobrem os elementos identificados no protótipo do Stitch. A partir da v5 não depende mais de jQuery.
 * **[Bootstrap Icons](https://icons.getbootstrap.com/)**
   * **Justificativa:** Biblioteca de ícones oficial do Bootstrap, com integração nativa — usada nos ícones de categoria (`bi-basket`, `bi-cash-coin`, etc.) e da interface como um todo.
+* **[jQuery 3.7](https://jquery.com/)** e **[jQuery Mask Plugin](https://igorescobar.github.io/jQuery-Mask-Plugin/)**
+  * **Justificativa:** Usados na página de Perfil: o plugin aplica a máscara do telefone enquanto a pessoa digita, e o jQuery atualiza o contador de caracteres da bio.
 * **CSS puro** (sem pré-processador)
   * **Justificativa:** Projeto simples, sem passo de compilação. O Bootstrap entra pronto (`bootstrap.min.css`) e o CSS global `app/style.css` guarda os Design Tokens do `docs/sdd.md` em variáveis do CSS (`--cor-primaria` etc.), entrega essas cores ao Bootstrap pelas variáveis dele (`--bs-...`) e tem a estrutura comum. Cada página tem o seu próprio `.css` na pasta dela.
 
@@ -41,7 +43,9 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 
 ## 🌐 Site em Produção - GitHub Pages
 
-- Link do projeto publicado no GitHub Pages: *a partir da Entrega 3*.
+- Link do projeto publicado no GitHub Pages: **https://flpiensen.github.io/sobrou-quanto/**
+- No site publicado, o Bootstrap, os ícones, as fontes e o jQuery vêm de um CDN (jsDelivr), nas mesmas versões do `package.json`.
+- Os dados continuam no JSON Server do computador de quem usa: deixe o `npm run api` ligado (passo 3 abaixo) para o site no ar listar e cadastrar. Na primeira vez, o navegador pode pedir permissão para o site acessar a rede local; permita.
 
 ---
 
@@ -52,7 +56,7 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 
 ### Passo a Passo
 
-1. **Clonar o repositório e instalar as dependências** (Bootstrap, ícones, fontes e JSON Server):
+1. **Clonar o repositório e instalar as dependências** (o JSON Server e as bibliotecas listadas no `package.json`; as páginas carregam o Bootstrap, os ícones, as fontes e o jQuery pelo CDN):
    ```bash
    git clone https://github.com/flpiensen/sobrou-quanto.git
    cd sobrou-quanto
@@ -70,7 +74,7 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
    Com o JSON Server ligado, a aplicação também abre em `http://localhost:3000` (ele entrega as páginas). Sem sessão, a aplicação leva para o login (`app/pages/login/index.html`).
    No Live Server, o arquivo `.vscode/settings.json` impede que a página recarregue a cada gravação no `db.json`.
 
-5. **Criar a conta** em "Cadastre-se gratuitamente", depois cadastrar as **categorias** e registrar as **movimentações**. O dashboard, os limites e as notificações são calculados a partir desses cadastros.
+4. **Criar a conta** em "Cadastre-se gratuitamente", depois cadastrar as **categorias** e registrar as **movimentações**. O dashboard, os limites e as notificações são calculados a partir desses cadastros.
 
 > Os scripts são ES Modules: abrir o HTML com duplo clique (`file://`) não funciona; use sempre um servidor (passo 3).
 
@@ -130,10 +134,10 @@ app/
 - [x] **ID10:** Otimiza imagens usando formatos modernos (WebP) e carregamento adaptativo (`srcset`, `picture`).
 
 ### RA2 - Realizar tratamento de formulários e aplicar validações customizadas no lado cliente
-- [ ] **ID11:** Implementa validação HTML nativa (campos obrigatórios, tipos, limites de caracteres) com mensagens de erro/sucesso no lado cliente.
-- [ ] **ID12:** Aplica expressões regulares (REGEX) para validações customizadas (moeda, e-mail).
-- [ ] **ID13:** Utiliza elementos de seleção em formulários (`checkbox`, `radio`, `select`) para coleta de dados.
-- [ ] **ID14:** Implementa leitura e escrita no Web Storage (`localStorage`/`sessionStorage`) para persistir dados localmente no cliente.
+- [x] **ID11:** Implementa validação HTML nativa (campos obrigatórios, tipos, limites de caracteres) com mensagens de erro/sucesso no lado cliente.
+- [x] **ID12:** Aplica expressões regulares (REGEX) para validações customizadas (moeda, e-mail).
+- [x] **ID13:** Utiliza elementos de seleção em formulários (`checkbox`, `radio`, `select`) para coleta de dados.
+- [x] **ID14:** Implementa leitura e escrita no Web Storage (`localStorage`/`sessionStorage`) para persistir dados localmente no cliente.
 
 ### RA3 - Aplicar ferramentas para otimização do processo de desenvolvimento web
 - [x] **ID15:** Configura ambiente com Node.js e NPM para gerenciamento de pacotes e dependências.
@@ -143,10 +147,10 @@ app/
 - [ ] **ID19:** Configura linters e formatadores (ESLint, Prettier) para manter qualidade e padronização do código.
 
 ### RA4 - Aplicar bibliotecas de funções e componentes em JavaScript para aprimorar a interatividade
-- [ ] **ID20:** Utiliza jQuery para manipulação do DOM e interatividade (eventos, animações).
-- [ ] **ID21:** Integra e configura um plugin jQuery relevante (ex.: jQuery Mask Plugin) ou outra biblioteca de funções.
+- [x] **ID20:** Utiliza jQuery para manipulação do DOM e interatividade (eventos, animações).
+- [x] **ID21:** Integra e configura um plugin jQuery relevante (ex.: jQuery Mask Plugin) ou outra biblioteca de funções.
 
 ### RA5 - Efetuar requisições assíncronas para uma API fake e APIs públicas
-- [ ] **ID22:** Realiza requisições assíncronas para uma API fake (JSON Server) para persistir dados de um formulário (`POST`).
-- [ ] **ID23:** Realiza requisições assíncronas para uma API fake para exibir e remover dados na página (`GET`, `DELETE`).
-- [ ] **ID24:** Realiza requisições assíncronas para APIs públicas reais (AwesomeAPI para moedas), exibindo os dados e tratando erros com `fetch` e `async/await`.
+- [x] **ID22:** Realiza requisições assíncronas para uma API fake (JSON Server) para persistir dados de um formulário (`POST`).
+- [x] **ID23:** Realiza requisições assíncronas para uma API fake para exibir e remover dados na página (`GET`, `DELETE`).
+- [x] **ID24:** Realiza requisições assíncronas para APIs públicas reais (AwesomeAPI para moedas), exibindo os dados e tratando erros com `fetch` e `async/await`.

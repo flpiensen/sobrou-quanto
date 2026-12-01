@@ -1,7 +1,7 @@
 import { api, buscarCotacoes, verificarJsonServer } from "../../service/api.service.js";
 import { atualizarLayout, gerarHash, iniciarPagina, salvarSessao, sessaoLembrada } from "../../index.js";
 import { botaoCarregando, conteudoAvatar, formatarDataHora, mostrarAviso } from "../../util/render.js";
-import { aplicarMascaraTelefone, limparAoDigitar, limparValidacao, REGEX, validarCampos } from "../../util/validacao.js";
+import { limparAoDigitar, limparValidacao, REGEX, validarCampos } from "../../util/validacao.js";
 
 let dados = { cliente: null, categorias: [], transacoes: [] };
 
@@ -12,9 +12,18 @@ const campoProfissao = document.querySelector("#profissao");
 const campoTelefone = document.querySelector("#telefone");
 const campoBio = document.querySelector("#bio");
 
-aplicarMascaraTelefone(campoTelefone);
 limparAoDigitar(form);
-campoBio.addEventListener("input", () => (document.querySelector("#contadorBio").textContent = campoBio.value.length));
+
+// Máscara do telefone com o plugin jQuery Mask: 11987654321 → (11) 98765-4321
+$("#telefone").mask("(00) 00000-0000");
+
+// Contador da bio com jQuery: mostra quantos caracteres já foram digitados
+// e deixa o texto em destaque quando passa de 220 (o limite é 240)
+$("#bio").on("input", function () {
+  const total = $(this).val().length;
+  $("#contadorBio").text(total);
+  $("#contadorBio").parent().toggleClass("texto-aviso", total > 220);
+});
 
 // Salva campos do cliente e atualiza a tela inteira (inclusive a navbar)
 async function salvarCliente(alteracoes) {
@@ -50,7 +59,7 @@ function preencherFormulario() {
   campoProfissao.value = cliente.profissao || "";
   campoTelefone.value = cliente.telefone || "";
   campoBio.value = cliente.bio || "";
-  document.querySelector("#contadorBio").textContent = campoBio.value.length;
+  $("#contadorBio").text(campoBio.value.length);
 }
 
 function renderizarSessao() {

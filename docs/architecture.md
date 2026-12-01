@@ -32,16 +32,21 @@ graph TD
 * **Framework CSS:** [Bootstrap](https://getbootstrap.com/) (`v5.3.8`)
   * **Uso:** Sistema de grid responsivo (Flexbox) e componentes prontos (Navbar, Cards, Modais, Forms, Dropdowns) via classes utilitárias e o bundle JS próprio (inclui Popper para tooltips/dropdowns). Não depende de jQuery.
   * **Inclusão:**
-    * CSS: `node_modules/bootstrap/dist/css/bootstrap.min.css` (NPM, pronto). As cores e fontes do Design System entram pelo CSS global `app/style.css`, que é linkado logo depois (ver CSS abaixo).
-    * JS: `node_modules/bootstrap/dist/js/bootstrap.bundle.min.js` (NPM, já inclui o Popper)
+    * CSS: `https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css` (CDN, pronto). As cores e fontes do Design System entram pelo CSS global `app/style.css`, que é linkado logo depois (ver CSS abaixo).
+    * JS: `https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js` (CDN, já inclui o Popper)
+  * As versões são as mesmas do `package.json`. O CDN é usado porque o GitHub Pages não publica a pasta `node_modules` (ela está no `.gitignore`).
 
 * **Ícones:** [Bootstrap Icons](https://icons.getbootstrap.com/) (`v1.13.1`)
   * **Uso:** Biblioteca oficial de ícones do Bootstrap. Usada no campo `icone` da entidade Categoria (ex: `bi-basket`, `bi-cash-coin`, `bi-house`) e nos demais ícones de interface.
-  * **Inclusão (via NPM):** `node_modules/bootstrap-icons/font/bootstrap-icons.min.css`
+  * **Inclusão (CDN):** `https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css`
 
 * **Fontes:** [Plus Jakarta Sans](https://fontsource.org/fonts/plus-jakarta-sans) e [JetBrains Mono](https://fontsource.org/fonts/jetbrains-mono) via `@fontsource` (NPM)
   * **Uso:** Plus Jakarta Sans na interface e JetBrains Mono nos valores monetários e cotações (algarismos tabulares), conforme o Design System.
-  * **Inclusão (via NPM):** `node_modules/@fontsource/plus-jakarta-sans/{400..700}.css` e `node_modules/@fontsource/jetbrains-mono/{400..700}.css`
+  * **Inclusão (CDN):** `https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.3.0/{400..700}.css` e `https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.3.0/{400..700}.css`
+
+* **jQuery** (`v3.7.1`) e **jQuery Mask Plugin** (`v1.14.16`)
+  * **Uso:** Só na página de Perfil. O plugin aplica a máscara `(00) 00000-0000` no telefone (`$("#telefone").mask(...)`), e o jQuery atualiza o contador de caracteres da bio (`.on("input")`, `.text()`, `.toggleClass()`).
+  * **Inclusão (CDN):** `https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js` e `https://cdn.jsdelivr.net/npm/jquery-mask-plugin@1.14.16/dist/jquery.mask.min.js`, carregados antes do `perfil.js`.
 
 * **CSS:** CSS puro, sem pré-processador e sem passo de compilação
   * **Uso:** O CSS global `app/style.css` declara os Design Tokens do `docs/sdd.md` como variáveis do CSS no `:root` (`--cor-primaria`, `--fonte-base` etc.), entrega essas cores e fontes ao Bootstrap pelas variáveis dele (`--bs-body-bg`, `--bs-primary`, `--bs-btn-bg` etc.) e tem a estrutura comum (navbar, cards, formulários, estados). Cada página tem o seu próprio `.css` em `app/pages/<pagina>/`, que usa as mesmas variáveis e acrescenta só os estilos da tela.

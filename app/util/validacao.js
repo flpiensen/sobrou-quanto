@@ -39,20 +39,6 @@ export function aplicarMascaraValor(input) {
   });
 }
 
-// Máscara do telefone: 11987654321 → (11) 98765-4321
-export function aplicarMascaraTelefone(input) {
-  input.addEventListener("input", () => {
-    const d = input.value.replace(/\D/g, "").slice(0, 11);
-    let texto = d;
-    if (d.length > 2) texto = `(${d.slice(0, 2)}) ${d.slice(2)}`;
-    if (d.length > 6) {
-      const meio = d.length === 11 ? 7 : 6;
-      texto = `(${d.slice(0, 2)}) ${d.slice(2, meio)}-${d.slice(meio)}`;
-    }
-    input.value = texto;
-  });
-}
-
 // Marca um campo como inválido (classe .is-invalid do Bootstrap) e mostra a mensagem
 export function marcarInvalido(campo, mensagem) {
   campo.classList.add("is-invalid");

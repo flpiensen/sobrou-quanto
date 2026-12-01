@@ -22,7 +22,9 @@
     "@fontsource/jetbrains-mono": "^5.3.0",
     "@fontsource/plus-jakarta-sans": "^5.3.0",
     "bootstrap": "^5.3.8",
-    "bootstrap-icons": "^1.13.1"
+    "bootstrap-icons": "^1.13.1",
+    "jquery": "^3.7.1",
+    "jquery-mask-plugin": "^1.14.16"
   },
   "devDependencies": {
     "json-server": "^0.17.4"

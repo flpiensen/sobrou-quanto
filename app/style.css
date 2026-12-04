@@ -19,7 +19,6 @@
   --bs-body-color: var(--cor-texto);
   --bs-body-color-rgb: 25, 28, 30;
   --bs-body-font-family: var(--fonte-base);
-  --bs-body-font-size: 0.875rem;
   --bs-font-monospace: var(--fonte-numerica);
   --bs-emphasis-color: var(--cor-texto);
   --bs-secondary-color: var(--cor-texto-suave);
@@ -60,7 +59,6 @@
 
 /* Botões */
 .btn {
-  --bs-btn-font-size: 0.875rem;
 }
 
 .btn-primary {
@@ -91,7 +89,6 @@
 .form-control,
 .form-select,
 .input-group-text {
-  font-size: 0.875rem;
 }
 
 .form-control:focus,
@@ -829,13 +826,11 @@ body {
 
 /* Input com ícone dentro (usa o .input-group do Bootstrap) */
 .input-icone .input-group-text {
-  background-color: var(--cor-superficie);
   color: var(--cor-texto-suave);
 }
 
 .input-icone .input-group-text:first-child {
   border-right: 0;
-  padding-right: 0;
 }
 
 .input-icone .input-group-text:last-child {
@@ -850,17 +845,13 @@ body {
   border-right: 0;
 }
 
-.input-icone:focus-within .input-group-text {
   border-color: var(--cor-primaria);
 }
 
-/* A sombra do foco fica no grupo inteiro (ícone + campo), e não só no input */
-.input-icone:focus-within {
   border-radius: var(--bs-border-radius);
   box-shadow: 0 0 0 0.25rem var(--cor-borda);
 }
 
-.input-icone .form-control:focus {
   box-shadow: none;
 }
 

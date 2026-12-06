@@ -241,7 +241,7 @@
               <label for="nomeCategoria" class="form-label">Nome da Categoria</label>
               <div class="input-group input-icone">
                 <span class="input-group-text"><i class="bi bi-pencil-square"></i></span>
-                <input type="text" class="form-control" id="nomeCategoria" placeholder="Ex: Alimentação, Salário, Academia..." maxlength="40" />
+                <input type="text" class="form-control" id="nomeCategoria" placeholder="Ex: Alimentação, Salário, Academia..." required minlength="2" maxlength="40" />
               </div>
             </div>
             <!-- Limite (despesa) ou meta (receita): alimenta a barra de progresso dos cards -->
@@ -249,7 +249,7 @@
               <label for="limiteCategoria" class="form-label">Limite / Meta Mensal</label>
               <div class="input-group">
                 <span class="input-group-text prefixo-moeda">R$</span>
-                <input type="text" inputmode="decimal" class="form-control mono" id="limiteCategoria" placeholder="0,00" aria-describedby="limiteAjuda" />
+                <input type="text" inputmode="decimal" class="form-control mono" id="limiteCategoria" required placeholder="0,00" aria-describedby="limiteAjuda" />
               </div>
             </div>
             <div id="limiteAjuda" class="form-text">

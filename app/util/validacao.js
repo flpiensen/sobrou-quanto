@@ -69,16 +69,23 @@ export function limparValidacao(formulario) {
 }
 
 // Recebe uma lista de regras { campo, valido, mensagem } e marca cada campo.
+// Além da regra, confere a validação nativa do HTML (required, minlength,
+// maxlength, min, max, type) com o checkValidity().
 // Devolve true se todas as regras passaram.
 export function validarCampos(regras) {
   let tudoCerto = true;
+  const comErro = []; // campos que já receberam uma mensagem nesta validação
   for (const { campo, valido, mensagem } of regras) {
-    if (valido) {
+    // Um campo com duas regras mostra só o primeiro erro
+    if (comErro.includes(campo)) continue;
+
+    if (valido && campo.checkValidity()) {
       marcarValido(campo);
     } else {
       marcarInvalido(campo, mensagem);
       if (tudoCerto) campo.focus();
       tudoCerto = false;
+      comErro.push(campo);
     }
   }
   return tudoCerto;

@@ -315,18 +315,18 @@
                 <label for="valor" class="form-label-caps">Valor da Transação *</label>
                 <div class="input-group">
                   <span class="input-group-text prefixo-moeda">R$</span>
-                  <input type="text" inputmode="decimal" class="form-control campo-valor" id="valor" placeholder="0,00" />
+                  <input type="text" inputmode="decimal" class="form-control campo-valor" id="valor" required placeholder="0,00" />
                 </div>
               </div>
               <div class="col-sm-6">
                 <label for="data" class="form-label-caps">Data da Movimentação *</label>
-                <input type="date" class="form-control mono" id="data" />
+                <input type="date" class="form-control mono" id="data" required min="2000-01-01" max="2099-12-31" />
               </div>
             </div>
 
             <div>
               <label for="descricao" class="form-label-caps">Descrição / Favorecido *</label>
-              <input type="text" class="form-control" id="descricao" placeholder="Ex: Supermercado, Salário, Aluguel..." maxlength="80" />
+              <input type="text" class="form-control" id="descricao" placeholder="Ex: Supermercado, Salário, Aluguel..." required minlength="3" maxlength="80" />
             </div>
 
             <div class="row g-3">

@@ -188,7 +188,7 @@
                   <div class="col-12">
                     <label for="nome" class="form-label-caps">Nome completo</label>
                     <div class="input-group input-icone">
-                      <input type="text" class="form-control" id="nome" maxlength="60" autocomplete="name" />
+                      <input type="text" class="form-control" id="nome" required minlength="5" maxlength="60" autocomplete="name" />
                       <span class="input-group-text"><i class="bi bi-person"></i></span>
                     </div>
                   </div>
@@ -196,7 +196,7 @@
                   <div class="col-12">
                     <label for="emailPerfil" class="form-label-caps">E-mail principal</label>
                     <div class="input-group input-icone">
-                      <input type="email" class="form-control" id="emailPerfil" autocomplete="email" />
+                      <input type="email" class="form-control" id="emailPerfil" required autocomplete="email" />
                       <span class="input-group-text"><i class="bi bi-envelope"></i></span>
                     </div>
                   </div>
@@ -326,16 +326,16 @@
           <div class="modal-body formulario-modal">
             <div>
               <label for="senhaAtual" class="form-label-caps">Senha atual</label>
-              <input type="password" class="form-control" id="senhaAtual" autocomplete="current-password" />
+              <input type="password" class="form-control" id="senhaAtual" required autocomplete="current-password" />
             </div>
             <div>
               <label for="novaSenha" class="form-label-caps">Nova senha</label>
-              <input type="password" class="form-control" id="novaSenha" autocomplete="new-password" />
+              <input type="password" class="form-control" id="novaSenha" required minlength="6" autocomplete="new-password" />
               <div class="form-text">Mínimo de 6 caracteres, com letras e números.</div>
             </div>
             <div>
               <label for="confirmarSenha" class="form-label-caps">Confirmar nova senha</label>
-              <input type="password" class="form-control" id="confirmarSenha" autocomplete="new-password" />
+              <input type="password" class="form-control" id="confirmarSenha" required autocomplete="new-password" />
             </div>
           </div>
           <div class="modal-footer">

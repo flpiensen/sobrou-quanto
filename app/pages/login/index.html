@@ -118,13 +118,13 @@
                 <h2 class="titulo-form">Acesse sua conta</h2>
                 <p class="subtitulo">Digite suas credenciais para gerenciar suas finanças com clareza.</p>
 
-                <!-- novalidate: a validação é feita pelo JavaScript (regex) -->
+                <!-- novalidate: desliga os balões do navegador; o JavaScript confere o required/minlength (checkValidity) e as regex e mostra a mensagem abaixo do campo -->
                 <form id="formLogin" novalidate>
                   <div>
                     <label for="email" class="form-label">E-mail de Acesso</label>
                     <div class="input-group input-icone">
                       <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                      <input type="email" class="form-control" id="email" placeholder="seu.email@exemplo.com" autocomplete="email" />
+                      <input type="email" class="form-control" id="email" required placeholder="seu.email@exemplo.com" autocomplete="email" />
                     </div>
                   </div>
 
@@ -132,7 +132,7 @@
                     <label for="senha" class="form-label">Senha</label>
                     <div class="input-group input-icone">
                       <span class="input-group-text"><i class="bi bi-lock"></i></span>
-                      <input type="password" class="form-control" id="senha" placeholder="••••••••" autocomplete="current-password" />
+                      <input type="password" class="form-control" id="senha" required placeholder="••••••••" autocomplete="current-password" />
                       <button type="button" class="input-group-text btn-ver-senha" data-ver-senha="senha" aria-label="Mostrar senha"><i class="bi bi-eye"></i></button>
                     </div>
                   </div>
@@ -163,7 +163,7 @@
                     <label for="cadNome" class="form-label">Nome completo</label>
                     <div class="input-group input-icone">
                       <span class="input-group-text"><i class="bi bi-person"></i></span>
-                      <input type="text" class="form-control" id="cadNome" placeholder="Nome e sobrenome" maxlength="60" autocomplete="name" />
+                      <input type="text" class="form-control" id="cadNome" placeholder="Nome e sobrenome" required minlength="5" maxlength="60" autocomplete="name" />
                     </div>
                   </div>
 
@@ -171,7 +171,7 @@
                     <label for="cadEmail" class="form-label">E-mail</label>
                     <div class="input-group input-icone">
                       <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                      <input type="email" class="form-control" id="cadEmail" placeholder="seu.email@exemplo.com" autocomplete="email" />
+                      <input type="email" class="form-control" id="cadEmail" required placeholder="seu.email@exemplo.com" autocomplete="email" />
                     </div>
                   </div>
 
@@ -179,14 +179,14 @@
                     <div class="col-sm-6">
                       <label for="cadSenha" class="form-label">Senha</label>
                       <div class="input-group input-icone">
-                        <input type="password" class="form-control" id="cadSenha" placeholder="••••••••" autocomplete="new-password" aria-describedby="ajudaSenha" />
+                        <input type="password" class="form-control" id="cadSenha" required minlength="6" placeholder="••••••••" autocomplete="new-password" aria-describedby="ajudaSenha" />
                         <button type="button" class="input-group-text btn-ver-senha" data-ver-senha="cadSenha" aria-label="Mostrar senha"><i class="bi bi-eye"></i></button>
                       </div>
                     </div>
                     <div class="col-sm-6">
                       <label for="cadConfirmar" class="form-label">Confirmar senha</label>
                       <div class="input-group input-icone">
-                        <input type="password" class="form-control" id="cadConfirmar" placeholder="••••••••" autocomplete="new-password" />
+                        <input type="password" class="form-control" id="cadConfirmar" required placeholder="••••••••" autocomplete="new-password" />
                       </div>
                     </div>
                     <div class="form-text" id="ajudaSenha">Mínimo de 6 caracteres, com letras e números.</div>

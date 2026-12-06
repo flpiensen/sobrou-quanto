@@ -45,7 +45,7 @@ graph TD
   * **Inclusão (CDN):** `https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.3.0/{400..700}.css` e `https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.3.0/{400..700}.css`
 
 * **jQuery** (`v3.7.1`) e **jQuery Mask Plugin** (`v1.14.16`)
-  * **Uso:** Só na página de Perfil. O plugin aplica a máscara `(00) 00000-0000` no telefone (`$("#telefone").mask(...)`), e o jQuery atualiza o contador de caracteres da bio (`.on("input")`, `.text()`, `.toggleClass()`).
+  * **Uso:** Só na página de Perfil. O plugin aplica a máscara `(00) 00000-0000` no telefone (`$("#telefone").mask(...)`), o jQuery atualiza o contador de caracteres da bio (`.on("input")`, `.text()`, `.toggleClass()`) e, ao salvar, mostra a data da última alteração com animação (`.hide().fadeIn(600)`).
   * **Inclusão (CDN):** `https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js` e `https://cdn.jsdelivr.net/npm/jquery-mask-plugin@1.14.16/dist/jquery.mask.min.js`, carregados antes do `perfil.js`.
 
 * **CSS:** CSS puro, sem pré-processador e sem passo de compilação

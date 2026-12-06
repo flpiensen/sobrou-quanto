@@ -102,6 +102,8 @@ form.addEventListener("submit", async (evento) => {
 
     await salvarCliente({ nome, email, telefone, profissao: campoProfissao.value.trim(), bio: campoBio.value.trim() });
     preencherFormulario();
+    // Animação com jQuery: a data da última alteração some e aparece de novo em 600 ms
+    $("#ultimaAlteracao").hide().fadeIn(600);
     mostrarAviso("Dados cadastrais atualizados.");
   } catch (erro) {
     mostrarAviso(erro.message, "erro");

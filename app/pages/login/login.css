@@ -104,7 +104,7 @@
 .login-form {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  /* justify-content: center; */
   padding: 1.5rem;
 }
 
